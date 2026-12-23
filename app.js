@@ -191,15 +191,16 @@ document.addEventListener("submit", e => {
       "Please confirm availability and delivery details."
     ].join("\n");
        // Email par bhi order bhejo
-    fetch("https://formsubmit.co/ajax/saeedanwar69077@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json"
       },
       body: JSON.stringify({
-        _subject: `New ENDROBE Order ${orderId}`,
-        Order: message.replaceAll("*", "")
+     access_key: "93974e37-f1e5-4b24-b2d9-c9b3e46f97d0",
+subject: `New ENDROBE Order ${orderId}`,
+Order: message.replaceAll("*", "")
       })
     }).catch(() => {});
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
