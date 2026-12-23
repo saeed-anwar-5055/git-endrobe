@@ -190,6 +190,18 @@ document.addEventListener("submit", e => {
       "",
       "Please confirm availability and delivery details."
     ].join("\n");
+       // Email par bhi order bhejo
+    fetch("https://formsubmit.co/ajax/saeedanwar69077@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: `New ENDROBE Order ${orderId}`,
+        Order: message.replaceAll("*", "")
+      })
+    }).catch(() => {});
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     toast("WhatsApp opened — press Send to confirm your order");
